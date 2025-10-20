@@ -52,18 +52,18 @@ Programı derlemek için herhangi bir standart C derleyicisi yeterlidir:
 
 ## Kurulum ve Derleme
 
-1.  Proje dosyalarını (sadece `sharpe.c` dosyası) bilgisayarınıza indirin.
+1.  Proje dosyalarını (sadece `sharp-ratio-calc-fixed.c` dosyası) bilgisayarınıza indirin.
 2.  Bir terminal (Komut İstemi, PowerShell, Bash vb.) açın ve dosyanın bulunduğu dizine gidin.
 3.  Aşağıdaki komutu kullanarak programı derleyin:
 
     ```bash
-    gcc -std=c11 -Wall -Wextra -O2 -o sharpe sharpe.c
+    gcc -std=c11 -Wall -Wextra -O2 -o sharp-ratio-calc sharp-ratio-calc-fixed.c
     ```
     * `-std=c11`: Kodun C11 standardına göre derlenmesini sağlar.
     * `-Wall -Wextra`: Derleyiciyi olası tüm hatalara ve şüpheli kod yapılarına karşı uyarı vermesi için ayarlar. Bu, temiz kod yazmak için çok önemli bir pratiktir.
     * `-O2`: Kodu performans için optimize eder.
-    * `-o sharpe`: Oluşturulacak çalıştırılabilir dosyanın adını `sharpe` (veya Windows'ta `sharpe.exe`) olarak belirler.
-    * `sharpe.c`: Derlenecek kaynak kod dosyası.
+    * `-o sharp-ratio-calc`: Oluşturulacak çalıştırılabilir dosyanın adını `sharp-ratio-calc` (veya Windows'ta `sharp-ratio-calc.exe`) olarak belirler.
+    * `sharp-ratio-calc-fixed.c`: Derlenecek kaynak kod dosyanızın **doğru adı**.
 
 ---
 
@@ -72,16 +72,16 @@ Programı derlemek için herhangi bir standart C derleyicisi yeterlidir:
 Derleme başarılı olduktan sonra, programı çalıştırmak için terminale şunu yazın:
 
 ```bash
-./sharpe
+./sharp-ratio-calc
 ```
-(Windows kullanıyorsanız `sharpe.exe` veya `.\sharpe.exe` yazmanız gerekebilir.)
+(Windows kullanıyorsanız `sharp-ratio-calc.exe` veya `.\sharp-ratio-calc.exe` yazmanız gerekebilir.)
 
 Program sizden sırayla üç değeri girmenizi isteyecektir. Değerleri (sadece sayı olarak) girip her birinden sonra `Enter` tuşuna basın.
 
 ### Örnek Çalışma
 
 ```
-./sharpe
+./sharp-ratio-calc
 
 ==========================================================
                SHARPE ORANI HESAPLAMA ARACI               
@@ -90,22 +90,6 @@ Program sizden sırayla üç değeri girmenizi isteyecektir. Değerleri (sadece 
 Yatirim Getirisi (%): 12.5
 Risksiz Faiz Orani (%): 4
 Standart Sapma (%): 6.2
-```
-
-### Hatalı Giriş Senaryoları
-
-```
-Yatirim Getirisi (%): 15 elma
-Hata: Gecersiz giris! Lutfen sayi giriniz.
-Yatirim Getirisi (%): abc
-Hata: Gecersiz giris! Lutfen sayi giriniz.
-Yatirim Getirisi (%): 
-Hata: Bos giris yapilamaz! Lutfen sayi giriniz.
-Yatirim Getirisi (%): 15
-Risksiz Faiz Orani (%): 2
-Standart Sapma (%): -5
-Hata: Standart sapma sifirdan buyuk olmalidir! Lutfen sayi giriniz.
-Standart Sapma (%): 8
 ```
 
 ## Örnek Çıktı
@@ -122,27 +106,5 @@ Tüm girişler geçerli olduğunda, program aşağıdaki gibi formatlanmış bir
 ----------------------------------------------------------
   Sharpe Orani     :     1.3710
   Degerlendirme    : Iyi      | Risk basina makul getiri
-==========================================================
-```
-
-### Negatif Sharpe Oranı Durumu
-
-Getirinin, risksiz faiz oranından düşük olduğu bir senaryo:
-
-```
-Yatirim Getirisi (%): 3
-Risksiz Faiz Orani (%): 5
-Standart Sapma (%): 10
-
-----------------------------------------------------------
-                  SONUC OZETI (% DEGERLER)                
-----------------------------------------------------------
-  Yatirim Getirisi :     3.0000 %
-  Risksiz Faiz     :     5.0000 %
-  Standart Sapma   :    10.0000 %
-----------------------------------------------------------
-  Sharpe Orani     :    -0.2000
-  Degerlendirme    : Kotu     | Risksiz oranin altinda getiri
-  Uyari            : Sharpe orani negatif! Portfoy ek riski karsilayamiyor.
 ==========================================================
 ```
